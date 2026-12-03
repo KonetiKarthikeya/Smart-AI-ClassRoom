@@ -1,0 +1,16 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env*
+!.env.example
+frontend/dist/
+backend/static/quiz_uploads/*
+backend/static/audio/*
+backend/static/doubt/*
+backend/static/lecture_notes_pdfs/*
+ai-service/data/knowledge_bases/*
+ai-service/data/output/*
+quiz_exports/
+runtime-logs/
