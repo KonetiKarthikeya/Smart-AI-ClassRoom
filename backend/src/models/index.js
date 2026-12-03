@@ -486,7 +486,6 @@ const ChatMessage = mongoose.model(
 );
 
 
-
 module.exports = {
   StudentProfile,
   FacultyProfile,
