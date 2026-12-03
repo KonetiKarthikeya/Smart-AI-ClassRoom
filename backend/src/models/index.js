@@ -1,8 +1,5 @@
 const mongoose = require("mongoose");
 
-/* =========================================================
-   STUDENT PROFILE
-========================================================= */
 
 const studentSchema = new mongoose.Schema({
   name: {
@@ -35,9 +32,7 @@ const studentSchema = new mongoose.Schema({
   },
 });
 
-/* =========================================================
-   FACULTY PROFILE
-========================================================= */
+
 
 const facultySchema = new mongoose.Schema({
   name: {
@@ -64,9 +59,6 @@ const facultySchema = new mongoose.Schema({
   },
 });
 
-/* =========================================================
-   QUIZ SESSION
-========================================================= */
 
 const quizSessionSchema = new mongoose.Schema({
   session_code: {
@@ -118,14 +110,7 @@ const quizSessionSchema = new mongoose.Schema({
     default: Date.now,
   },
 
-  /*
-   * This is the quiz timer selected by faculty.
-   *
-   * IMPORTANT:
-   * This is ALSO the live-session duration.
-   *
-   * There is NO separate session-duration value anymore.
-   */
+
   timer_minutes: {
     type: Number,
     default: 10,
@@ -133,11 +118,7 @@ const quizSessionSchema = new mongoose.Schema({
     max: 240,
   },
 
-  /*
-   * Kept for compatibility with existing frontend/database data.
-   *
-   * Backend always sets this equal to timer_minutes.
-   */
+ 
   session_duration_minutes: {
     type: Number,
     default: 10,
@@ -145,9 +126,7 @@ const quizSessionSchema = new mongoose.Schema({
     max: 240,
   },
 
-  /*
-   * Exact time when the live session expires.
-   */
+
   expires_at: {
     type: Date,
     default: null,
@@ -196,9 +175,7 @@ const quizSessionSchema = new mongoose.Schema({
   },
 });
 
-/* =========================================================
-   QUIZ QUESTION
-========================================================= */
+
 
 const quizQuestionSchema = new mongoose.Schema({
   session_id: {
@@ -230,9 +207,7 @@ const quizQuestionSchema = new mongoose.Schema({
   },
 });
 
-/* =========================================================
-   QUIZ ATTEMPT
-========================================================= */
+
 
 const quizAttemptSchema = new mongoose.Schema(
   {
@@ -273,17 +248,7 @@ const quizAttemptSchema = new mongoose.Schema(
       default: "joined",
     },
 
-    /*
-     * Answers are continuously saved while
-     * the student is attempting the quiz.
-     *
-     * Example:
-     *
-     * {
-     *   "questionId1": "Option A",
-     *   "questionId2": "Logistic Regression"
-     * }
-     */
+  
     answers: {
       type: Map,
       of: String,
@@ -341,9 +306,7 @@ quizAttemptSchema.index(
   },
 );
 
-/* =========================================================
-   LECTURE NOTE
-========================================================= */
+
 
 const lectureNoteSchema = new mongoose.Schema({
   faculty_id: {
@@ -385,9 +348,7 @@ const lectureNoteSchema = new mongoose.Schema({
   },
 });
 
-/* =========================================================
-   STUDENT DOCUMENT
-========================================================= */
+
 
 const studentDocumentSchema = new mongoose.Schema({
   student_id: {
@@ -408,9 +369,7 @@ const studentDocumentSchema = new mongoose.Schema({
   },
 });
 
-/* =========================================================
-   DOUBT CHAT SESSION
-========================================================= */
+
 
 const chatSessionSchema = new mongoose.Schema({
   student_id: {
@@ -454,9 +413,7 @@ const chatSessionSchema = new mongoose.Schema({
   },
 });
 
-/* =========================================================
-   CHAT MESSAGE
-========================================================= */
+
 
 const chatMessageSchema = new mongoose.Schema({
   session_id: {
@@ -481,9 +438,7 @@ const chatMessageSchema = new mongoose.Schema({
   },
 });
 
-/* =========================================================
-   MODELS
-========================================================= */
+
 
 const StudentProfile = mongoose.model(
   "StudentProfile",
@@ -530,9 +485,7 @@ const ChatMessage = mongoose.model(
   chatMessageSchema,
 );
 
-/* =========================================================
-   EXPORT
-========================================================= */
+
 
 module.exports = {
   StudentProfile,
