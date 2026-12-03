@@ -1,138 +1,138 @@
-// const express = require("express");
-// const multer = require("multer");
-// const fs = require("fs");
-// const path = require("path");
-// const { authRequired, role } = require("../middleware/auth");
-// const { LectureNote } = require("../models");
-// const { postMultipart } = require("../services/aiClient");
-// const router = express.Router();
-// const dir = path.join(__dirname, "../../static/audio");
-// const pdfDir = path.join(__dirname, "../../static/lecture_notes_pdfs");
-// fs.mkdirSync(dir, { recursive: true });
-// fs.mkdirSync(pdfDir, { recursive: true });
-// const upload = multer({
-//   dest: dir,
-//   fileFilter: (req, file, cb) =>
-//     [
-//       "audio/mpeg",
-//       "audio/wav",
-//       "audio/x-wav",
-//       "audio/mp4",
-//       "audio/webm",
-//       "audio/ogg",
-//     ].includes(file.mimetype) ||
-//     /\.(mp3|wav|m4a|webm|ogg)$/i.test(file.originalname)
-//       ? cb(null, true)
-//       : cb(new Error("Unsupported audio format")),
-// });
-// router.post(
-//   "/upload-audio",
-//   authRequired,
-//   role("faculty"),
-//   upload.single("audio_file"),
-//   async (req, res) => {
-//     if (!req.file)
-//       return res
-//         .status(400)
-//         .json({ success: false, error: "Audio file is required." });
-//     try {
-//       const ai = await postMultipart(
-//         "/notes/generate",
-//         "audio",
-//         req.file.path,
-//         { title: req.body.title || "Lecture" },
-//       );
-//       const pdfName = `${req.currentUserId}_${Date.now()}.pdf`;
-//       const pdfPath = path.join(pdfDir, pdfName);
-//       if (ai.pdf_base64)
-//         fs.writeFileSync(pdfPath, Buffer.from(ai.pdf_base64, "base64"));
-//       const n = await LectureNote.create({
-//         faculty_id: req.currentUserId,
-//         title: ai.notes.title,
-//         topic: ai.notes.topic,
-//         summary: ai.notes.overview,
-//         original_audio_filename: req.file.originalname,
-//         transcript_text: ai.transcript,
-//         pdf_filename: pdfName,
-//         pdf_path: pdfPath,
-//         knowledge_base_id: ai.knowledge_base_id,
-//         chunk_count: ai.chunk_count,
-//       });
-//       res
-//         .status(201)
-//         .json({
-//           success: true,
-//           note: {
-//             id: n.id,
-//             title: n.title,
-//             topic: n.topic,
-//             summary: n.summary,
-//             created_at: n.created_at,
-//             chunk_count: n.chunk_count,
-//             knowledge_base_id: n.knowledge_base_id,
-//             pdf_url: `/api/notes/${n.id}/download`,
-//           },
-//         });
-//     } catch (e) {
-//       res
-//         .status(500)
-//         .json({ success: false, error: e.response?.data?.detail || e.message });
-//     } finally {
-//       try {
-//         fs.unlinkSync(req.file.path);
-//       } catch {}
-//     }
-//   },
-// );
-// function serialize(n) {
-//   return {
-//     id: n.id,
-//     title: n.title,
-//     topic: n.topic,
-//     summary: n.summary,
-//     faculty_id: n.faculty_id,
-//     created_at: n.created_at,
-//     chunk_count: n.chunk_count,
-//     knowledge_base_id: n.knowledge_base_id,
-//     pdf_url: `/api/notes/${n.id}/download`,
-//   };
-// }
-// router.get("/faculty", authRequired, role("faculty"), async (req, res) => {
-//   const notes = await LectureNote.find({ faculty_id: req.currentUserId }).sort({
-//     created_at: -1,
-//   });
-//   res.json({ success: true, notes: notes.map(serialize) });
-// });
-// router.get("/student", authRequired, role("student"), async (req, res) => {
-//   const notes = await LectureNote.find()
-//     .populate("faculty_id", "name")
-//     .sort({ created_at: -1 });
-//   res.json({
-//     success: true,
-//     notes: notes.map((n) => ({
-//       ...serialize(n),
-//       faculty_name: n.faculty_id?.name || "Faculty",
-//     })),
-//   });
-// });
-// router.get("/:id/download", authRequired, async (req, res) => {
-//   const n = await LectureNote.findById(req.params.id);
-//   if (!n)
-//     return res
-//       .status(404)
-//       .json({ success: false, error: "Lecture note not found." });
-//   if (
-//     req.currentUserRole === "faculty" &&
-//     String(n.faculty_id) !== String(req.currentUserId)
-//   )
-//     return res.status(403).json({ success: false, error: "Access denied." });
-//   if (!fs.existsSync(n.pdf_path))
-//     return res
-//       .status(404)
-//       .json({ success: false, error: "PDF is unavailable." });
-//   res.download(n.pdf_path, n.pdf_filename || "lecture-notes.pdf");
-// });
-// module.exports = router;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

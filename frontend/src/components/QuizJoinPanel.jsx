@@ -15,9 +15,9 @@ export default function QuizJoinPanel() {
 
   const nav = useNavigate();
 
-  /* =====================================================
-     LOAD ACTIVE QUIZZES
-  ===================================================== */
+
+
+
 
   const load = async () => {
     try {
@@ -41,9 +41,9 @@ export default function QuizJoinPanel() {
     return () => clearInterval(interval);
   }, []);
 
-  /* =====================================================
-     JOIN BY SESSION CODE
-  ===================================================== */
+
+
+
 
   const join = async (selectedCode) => {
     setError("");

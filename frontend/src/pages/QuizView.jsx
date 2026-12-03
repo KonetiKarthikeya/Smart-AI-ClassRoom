@@ -35,9 +35,9 @@ export default function QuizView() {
 
   const saveTimer = useRef(null);
 
-  /* =====================================================
-     SAVE ANSWERS
-  ===================================================== */
+
+
+
 
   const saveAnswers = useCallback(
     async (latestAnswers) => {
@@ -60,19 +60,19 @@ export default function QuizView() {
           }),
         });
       } catch {
-        /*
-         * Do not interrupt the quiz
-         * because of a temporary
-         * autosave network error.
-         */
+
+
+
+
+
       }
     },
     [attemptId],
   );
 
-  /* =====================================================
-     SUBMIT
-  ===================================================== */
+
+
+
 
   const submit = useCallback(
     async (reason = "manual") => {
@@ -93,10 +93,10 @@ export default function QuizView() {
       }
 
       try {
-        /*
-         * Save latest answers before
-         * submitting.
-         */
+
+
+
+
         await saveAnswers(answers);
 
         const response = await fetch(
@@ -145,9 +145,9 @@ export default function QuizView() {
     [attemptId, answers, nav, saveAnswers],
   );
 
-  /* =====================================================
-     PROCTORING
-  ===================================================== */
+
+
+
 
   const warn = useCallback(
     async (reason) => {
@@ -184,9 +184,9 @@ export default function QuizView() {
     [attemptId, submit],
   );
 
-  /* =====================================================
-     LOAD QUIZ
-  ===================================================== */
+
+
+
 
   useEffect(() => {
     if (!attemptId) {
@@ -218,9 +218,9 @@ export default function QuizView() {
 
         setWarnings(data.attempt.warning_count || 0);
 
-        /*
-         * Restore autosaved answers.
-         */
+
+
+
         setAnswers(data.attempt.answers || {});
 
         const endAt =
@@ -252,9 +252,9 @@ export default function QuizView() {
     };
   }, [attemptId, nav]);
 
-  /* =====================================================
-     AUTOSAVE WHEN ANSWERS CHANGE
-  ===================================================== */
+
+
+
 
   useEffect(() => {
     if (loading || !attemptId || submitted.current) {
@@ -276,9 +276,9 @@ export default function QuizView() {
     };
   }, [answers, attemptId, loading, saveAnswers]);
 
-  /* =====================================================
-     PROCTORING EVENTS
-  ===================================================== */
+
+
+
 
   useEffect(() => {
     if (loading || !questions.length) {
@@ -340,9 +340,9 @@ export default function QuizView() {
     };
   }, [loading, questions.length, warn]);
 
-  /* =====================================================
-     STUDENT TIMER
-  ===================================================== */
+
+
+
 
   useEffect(() => {
     if (loading) {
@@ -368,9 +368,9 @@ export default function QuizView() {
     };
   }, [loading, submit]);
 
-  /* =====================================================
-     CHECK FACULTY / BACKEND SESSION STATUS
-  ===================================================== */
+
+
+
 
   useEffect(() => {
     if (loading || !attemptId) {
@@ -395,20 +395,20 @@ export default function QuizView() {
           (session) => session.session_code === code && session.is_active,
         );
 
-        /*
-         * If backend says the session
-         * disappeared, it means faculty
-         * ended it or duration expired.
-         */
+
+
+
+
+
         if (!activeSession && !submitted.current) {
-          /*
-           * We don't know from /active
-           * whether it was manual or
-           * duration expiration.
-           *
-           * Use session details through
-           * the result returned by submit.
-           */
+
+
+
+
+
+
+
+
           submit("session_ended");
         }
       } catch {}
@@ -419,9 +419,9 @@ export default function QuizView() {
     return () => clearInterval(interval);
   }, [loading, attemptId, submit]);
 
-  /* =====================================================
-     LOADING
-  ===================================================== */
+
+
+
 
   if (loading) {
     return (
@@ -435,9 +435,9 @@ export default function QuizView() {
     );
   }
 
-  /* =====================================================
-     ERROR
-  ===================================================== */
+
+
+
 
   if (error) {
     return (

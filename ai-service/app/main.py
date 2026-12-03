@@ -74,9 +74,9 @@ def health():
     }
 
 
-# ---------------------------------------------------------
-# Lecture Notes
-# ---------------------------------------------------------
+
+
+
 
 @app.post("/notes/generate")
 async def notes_generate(
@@ -132,9 +132,9 @@ async def notes_generate(
         )
 
 
-# ---------------------------------------------------------
-# Quiz from PDF
-# ---------------------------------------------------------
+
+
+
 
 @app.post("/quiz/from-pdf")
 async def quiz_pdf(
@@ -193,9 +193,9 @@ async def quiz_pdf(
             p.unlink(missing_ok=True)
 
 
-# ---------------------------------------------------------
-# Quiz from Existing Knowledge Bases
-# ---------------------------------------------------------
+
+
+
 
 class KnowledgeQuiz(BaseModel):
     knowledge_base_ids: list[str] = Field(
@@ -228,9 +228,9 @@ def quiz_knowledge(
         )
 
 
-# ---------------------------------------------------------
-# AI Doubt Solver
-# ---------------------------------------------------------
+
+
+
 
 class DoubtRequest(BaseModel):
     question: str
@@ -297,7 +297,7 @@ async def doubt_with_file(
                 if text.strip():
                     attachment_texts.append({"text": text, "name": filename})
                 else:
-                    # Let Gemini read scanned/image-only PDFs directly.
+
                     media_files.append({
                         "data": data,
                         "mime_type": "application/pdf",
@@ -327,9 +327,9 @@ async def doubt_with_file(
         raise HTTPException(status_code=400, detail=str(e))
 
 
-# ---------------------------------------------------------
-# Create Knowledge Base from PDF
-# ---------------------------------------------------------
+
+
+
 
 @app.post("/knowledge/from-pdf")
 async def knowledge_from_pdf(
@@ -378,9 +378,9 @@ async def knowledge_from_pdf(
         )
 
 
-# ---------------------------------------------------------
-# Create Knowledge Base from Text
-# ---------------------------------------------------------
+
+
+
 
 class KnowledgeRequest(BaseModel):
     text: str

@@ -21,9 +21,9 @@ const { postMultipart, post } = require("../services/aiClient");
 
 const router = express.Router();
 
-/* =========================================================
-   PDF UPLOAD
-========================================================= */
+
+
+
 
 const uploadDir = path.join(__dirname, "../../static/quiz_uploads");
 const quizExportDir = path.join(__dirname, "../../../quiz_exports");
@@ -47,21 +47,21 @@ const upload = multer({
   },
 });
 
-/* =========================================================
-   QR CODE
-========================================================= */
+
+
+
 
 async function qrFor(code) {
-  /*
-   * IMPORTANT:
-   *
-   * This must be the IP address of the computer
-   * running Vite, not localhost.
-   *
-   * Example:
-   *
-   * PUBLIC_FRONTEND_URL=http://192.168.0.142:5173
-   */
+
+
+
+
+
+
+
+
+
+
 
   const localAddresses = Object.entries(os.networkInterfaces())
     .flatMap(([name, addresses]) =>
@@ -105,7 +105,7 @@ async function qrFor(code) {
         base = configuredUrl.origin;
       }
     } catch {
-      // Fall back to the active LAN address for an invalid/stale setting.
+
     }
   }
 
@@ -126,9 +126,9 @@ async function qrFor(code) {
   });
 }
 
-/* =========================================================
-   SESSION JSON
-========================================================= */
+
+
+
 
 function sessionJSON(session, extra = {}) {
   return {
@@ -144,9 +144,9 @@ function sessionJSON(session, extra = {}) {
 
     timer_minutes: session.timer_minutes,
 
-    /*
-     * Same as timer_minutes.
-     */
+
+
+
     session_duration_minutes: session.session_duration_minutes,
 
     question_count: session.question_count,
@@ -176,8 +176,8 @@ function sessionJSON(session, extra = {}) {
 function csvCell(value, { preserveNumericText = false } = {}) {
   let text = value == null ? "" : String(value);
   if (preserveNumericText && /^\d+$/.test(text)) {
-    // Excel otherwise treats long MIS identifiers as numbers and may display
-    // them in scientific notation. This formula returns the original text.
+
+
     text = `="${text}"`;
   } else if (/^\s*[=+\-@]/.test(text)) {
     text = `'${text}`;
@@ -246,9 +246,9 @@ async function saveSessionCsv(session) {
   return { fileName, filePath, rowCount: rows.length };
 }
 
-/* =========================================================
-   NORMALIZE ANSWER
-========================================================= */
+
+
+
 
 function normalizeAnswer(value) {
   return String(value ?? "")
@@ -257,9 +257,9 @@ function normalizeAnswer(value) {
     .replace(/\s+/g, " ");
 }
 
-/* =========================================================
-   GRADE ATTEMPT
-========================================================= */
+
+
+
 
 async function gradeAttempt(attempt, sessionQuestions, reason) {
   const answers =
@@ -304,9 +304,9 @@ async function gradeAttempt(attempt, sessionQuestions, reason) {
   return attempt;
 }
 
-/* =========================================================
-   END SESSION
-========================================================= */
+
+
+
 
 async function endSession(session, reason = "duration_expired") {
   if (!session || !session.is_active) {
@@ -318,9 +318,9 @@ async function endSession(session, reason = "duration_expired") {
 
   const now = new Date();
 
-  /*
-   * Close the session first.
-   */
+
+
+
   session.is_active = false;
 
   session.ended_at = now;
@@ -329,16 +329,16 @@ async function endSession(session, reason = "duration_expired") {
 
   await session.save();
 
-  /*
-   * Load all questions once.
-   */
+
+
+
   const questions = await QuizQuestion.find({
     session_id: session._id,
   });
 
-  /*
-   * Find students who have not submitted.
-   */
+
+
+
   const attempts = await QuizAttempt.find({
     session_id: session._id,
 
@@ -351,9 +351,9 @@ async function endSession(session, reason = "duration_expired") {
     },
   });
 
-  /*
-   * Grade every pending attempt.
-   */
+
+
+
   for (const attempt of attempts) {
     try {
       await gradeAttempt(
@@ -390,9 +390,9 @@ async function endSession(session, reason = "duration_expired") {
   };
 }
 
-/* =========================================================
-   AUTOMATIC SESSION EXPIRATION
-========================================================= */
+
+
+
 
 async function endExpiredSessions() {
   try {
@@ -414,9 +414,9 @@ async function endExpiredSessions() {
   }
 }
 
-/* =========================================================
-   UNIQUE SESSION CODE
-========================================================= */
+
+
+
 
 async function uniqueCode() {
   for (let i = 0; i < 10; i++) {
@@ -434,9 +434,9 @@ async function uniqueCode() {
   throw new Error("Could not create session code");
 }
 
-/* =========================================================
-   NUMBER HELPER
-========================================================= */
+
+
+
 
 function numberOrDefault(value, fallback) {
   const n = Number(value);
@@ -444,9 +444,9 @@ function numberOrDefault(value, fallback) {
   return Number.isFinite(n) ? n : fallback;
 }
 
-/* =========================================================
-   VALIDATE WEIGHTS
-========================================================= */
+
+
+
 
 function validateWeights(mcq, fill) {
   const m = Number(mcq);
@@ -464,23 +464,23 @@ function validateWeights(mcq, fill) {
   );
 }
 
-/* =========================================================
-   CREATE SESSION
-========================================================= */
+
+
+
 
 async function createSession(req, ai, meta) {
   const code = await uniqueCode();
 
   const createdAt = new Date();
 
-  /*
-   * IMPORTANT:
-   *
-   * Quiz Timer is the ONLY duration.
-   *
-   * Live session duration =
-   * Quiz Timer.
-   */
+
+
+
+
+
+
+
+
   const timerMinutes = Math.min(
     240,
     Math.max(1, numberOrDefault(meta.timer_minutes, 10)),
@@ -515,9 +515,9 @@ async function createSession(req, ai, meta) {
 
     timer_minutes: timerMinutes,
 
-    /*
-     * Same value.
-     */
+
+
+
     session_duration_minutes: sessionDurationMinutes,
 
     created_at: createdAt,
@@ -552,9 +552,9 @@ async function createSession(req, ai, meta) {
   return session;
 }
 
-/* =========================================================
-   CREATE QUIZ FROM PDF
-========================================================= */
+
+
+
 
 router.post(
   "/from-pdf",
@@ -579,13 +579,13 @@ router.post(
         Math.max(5, numberOrDefault(req.body.count, 20)),
       );
 
-      /*
-       * DO NOT use:
-       *
-       * Number(...) || 70
-       *
-       * because 0 is valid.
-       */
+
+
+
+
+
+
+
       const mcq = numberOrDefault(req.body.mcq_weight, 70);
 
       const fill = numberOrDefault(req.body.fill_weight, 30);
@@ -660,9 +660,9 @@ router.post(
   },
 );
 
-/* =========================================================
-   CREATE QUIZ FROM PREVIOUS NOTES
-========================================================= */
+
+
+
 
 router.post(
   "/from-notes",
@@ -781,9 +781,9 @@ router.post(
   },
 );
 
-/* =========================================================
-   ACTIVE QUIZZES
-========================================================= */
+
+
+
 
 router.get(
   "/active",
@@ -843,9 +843,9 @@ router.get(
   },
 );
 
-/* =========================================================
-   FACULTY SESSION DETAILS
-========================================================= */
+
+
+
 
 router.get(
   "/faculty/session/:code",
@@ -896,9 +896,9 @@ router.get(
   },
 );
 
-/* =========================================================
-   DOWNLOAD SESSION RESULTS CSV
-========================================================= */
+
+
+
 
 router.get(
   "/faculty/session/:code/export.csv",
@@ -948,9 +948,9 @@ router.get(
   },
 );
 
-/* =========================================================
-   MANUAL END SESSION
-========================================================= */
+
+
+
 
 router.post(
   "/session/:code/end",
@@ -1009,9 +1009,9 @@ router.post(
   },
 );
 
-/* =========================================================
-   STUDENT JOIN
-========================================================= */
+
+
+
 
 router.post(
   "/join",
@@ -1034,10 +1034,10 @@ router.post(
         });
       }
 
-      /*
-       * Make sure expired sessions
-       * are closed before joining.
-       */
+
+
+
+
       await endExpiredSessions();
 
       const session = await QuizSession.findOne({
@@ -1060,9 +1060,9 @@ router.post(
         });
       }
 
-      /*
-       * Extra expiration protection.
-       */
+
+
+
       if (session.expires_at && new Date() >= new Date(session.expires_at)) {
         await endSession(session, "duration_expired");
 
@@ -1128,9 +1128,9 @@ router.post(
 
         timer_minutes: session.timer_minutes,
 
-        /*
-         * Same as timer_minutes.
-         */
+
+
+
         session_duration_minutes: session.session_duration_minutes,
 
         expires_at: session.expires_at,
@@ -1149,9 +1149,9 @@ router.post(
   },
 );
 
-/* =========================================================
-   GET QUIZ
-========================================================= */
+
+
+
 
 router.get(
   "/take/:attemptId",
@@ -1228,10 +1228,10 @@ router.get(
 
           timer_minutes: session.timer_minutes,
 
-          /*
-           * Send previously saved answers
-           * so refresh/reload doesn't lose them.
-           */
+
+
+
+
           answers:
             attempt.answers instanceof Map
               ? Object.fromEntries(attempt.answers.entries())
@@ -1260,9 +1260,9 @@ router.get(
   },
 );
 
-/* =========================================================
-   SAVE ANSWERS
-========================================================= */
+
+
+
 
 router.put(
   "/answers/:attemptId",
@@ -1351,9 +1351,9 @@ router.put(
   },
 );
 
-/* =========================================================
-   SUBMIT QUIZ
-========================================================= */
+
+
+
 
 router.post(
   "/submit/:attemptId",
@@ -1404,11 +1404,11 @@ router.post(
         });
       }
 
-      /*
-       * If the session expired between
-       * the last interval and submit request,
-       * automatically end it.
-       */
+
+
+
+
+
       if (
         session.is_active &&
         session.expires_at &&
@@ -1437,12 +1437,12 @@ router.post(
         session_id: attempt.session_id,
       });
 
-      /*
-       * If request contains answers,
-       * use them and save them.
-       *
-       * Otherwise use autosaved answers.
-       */
+
+
+
+
+
+
       let answers =
         attempt.answers instanceof Map
           ? Object.fromEntries(attempt.answers.entries())
@@ -1462,10 +1462,10 @@ router.post(
         reason === "manual" ? "manual" : reason,
       );
 
-      /*
-       * Normal manual submission should
-       * remain "submitted", not auto_submitted.
-       */
+
+
+
+
       if (reason === "manual") {
         attempt.status = "submitted";
 
@@ -1503,9 +1503,9 @@ router.post(
   },
 );
 
-/* =========================================================
-   PROCTORING WARNING
-========================================================= */
+
+
+
 
 router.post(
   "/warn/:attemptId",
@@ -1557,9 +1557,9 @@ router.post(
   },
 );
 
-/* =========================================================
-   STUDENT RESULTS
-========================================================= */
+
+
+
 
 router.get(
   "/student/results",
@@ -1644,9 +1644,9 @@ router.get(
   },
 );
 
-/* =========================================================
-   FACULTY DASHBOARD / TRACKING
-========================================================= */
+
+
+
 
 router.get(
   "/faculty/dashboard",
@@ -1812,14 +1812,14 @@ router.get(
   },
 );
 
-/* =========================================================
-   AUTOMATIC CHECK EVERY 5 SECONDS
-========================================================= */
+
+
+
 
 setInterval(endExpiredSessions, 5000);
 
-/* =========================================================
-   EXPORT
-========================================================= */
+
+
+
 
 module.exports = router;

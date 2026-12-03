@@ -74,11 +74,11 @@ def _load(kid):
     chunks=json.loads((folder/'chunks.json').read_text(encoding='utf-8'));matrix=np.load(folder/'embeddings.npy');meta=json.loads((folder/'meta.json').read_text(encoding='utf-8'))['embedding']
     vectorizer=None
     if meta['type']=='tfidf':
-        # The fitted vectorizer is stored separately in this case.
+
         with open(folder/'embedder.pkl','rb') as f:
             obj=pickle.load(f)
         if isinstance(obj,dict):
-            # Older/fallback KBs cannot transform a new query, so use lexical scoring below.
+
             vectorizer=None
         else:vectorizer=obj
     return folder,chunks,matrix,meta,vectorizer
@@ -92,7 +92,7 @@ def retrieve(knowledge_base_ids,query,top_k=6):
         if meta['type']=='sentence-transformers':
             q=embed_query(query,meta);scores=(q@matrix.T)[0]
         else:
-            # Deterministic lexical fallback for development if transformer embeddings are unavailable.
+
             qwords=set(re.findall(r'\w+',query.lower()));scores=np.array([len(qwords & set(re.findall(r'\w+',c.lower())))/(len(qwords)+1e-6) for c in chunks],dtype='float32')
         for idx in np.argsort(scores)[::-1][:top_k]:hits.append({'knowledge_base_id':kid,'content':chunks[int(idx)],'score':float(scores[int(idx)])})
     hits.sort(key=lambda x:x['score'],reverse=True);return hits[:top_k]

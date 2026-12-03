@@ -34,12 +34,12 @@ export default function QuizGeneratorPanel({ onCreated }) {
 
   const [fill, setFill] = useState(30);
 
-  /*
-   * This is now BOTH:
-   *
-   * 1. Student quiz timer
-   * 2. Faculty live session duration
-   */
+
+
+
+
+
+
   const [timer, setTimer] = useState(10);
 
   const [loading, setLoading] = useState(false);
@@ -50,9 +50,9 @@ export default function QuizGeneratorPanel({ onCreated }) {
 
   const input = useRef(null);
 
-  /* =====================================================
-     LOAD PREVIOUS NOTES
-  ===================================================== */
+
+
+
 
   useEffect(() => {
     if (mode !== "notes") {
@@ -73,9 +73,9 @@ export default function QuizGeneratorPanel({ onCreated }) {
       });
   }, [mode]);
 
-  /* =====================================================
-     GENERATE QUIZ
-  ===================================================== */
+
+
+
 
   const generate = async () => {
     setError("");
@@ -84,10 +84,10 @@ export default function QuizGeneratorPanel({ onCreated }) {
 
     const fillNumber = Number(fill);
 
-    /*
-     * IMPORTANT:
-     * 100 + 0 is valid.
-     */
+
+
+
+
     if (
       !Number.isFinite(mcqNumber) ||
       !Number.isFinite(fillNumber) ||
@@ -121,9 +121,9 @@ export default function QuizGeneratorPanel({ onCreated }) {
     try {
       let response;
 
-      /* ===============================================
-           MULTIPLE PDFs
-        =============================================== */
+
+
+
 
       if (mode === "pdf") {
         if (!files.length) {
@@ -142,10 +142,10 @@ export default function QuizGeneratorPanel({ onCreated }) {
 
         form.append("timer_minutes", timerNumber);
 
-        /*
-         * No session_duration_minutes
-         * is sent anymore.
-         */
+
+
+
+
         response = await fetch(`${API_BASE}/api/quiz/from-pdf`, {
           method: "POST",
           headers: authHeaders(),
@@ -153,9 +153,9 @@ export default function QuizGeneratorPanel({ onCreated }) {
         });
       } else {
 
-      /* ===============================================
-           MULTIPLE PREVIOUS NOTES
-        =============================================== */
+
+
+
         if (!selected.length) {
           throw new Error("Select at least one previous lecture note.");
         }
@@ -202,9 +202,9 @@ export default function QuizGeneratorPanel({ onCreated }) {
     }
   };
 
-  /* =====================================================
-     UI
-  ===================================================== */
+
+
+
 
   return (
     <section>

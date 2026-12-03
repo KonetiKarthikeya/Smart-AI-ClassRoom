@@ -29,9 +29,9 @@ export default function FacultyTrackingPanel() {
 
   const promptedSessions = useRef(new Set());
 
-  /* =======================================================
-     LOAD FACULTY DASHBOARD
-  ======================================================= */
+
+
+
 
   const load = async () => {
     try {
@@ -74,12 +74,12 @@ export default function FacultyTrackingPanel() {
           setSelected((current) => current || selectableSessions[0].session_code);
         }
 
-        /*
-         * If the selected session
-         * automatically expired, keep the
-         * selected code so faculty can
-         * still inspect its final results.
-         */
+
+
+
+
+
+
         if (selected && result.active_sessions?.length === 0) {
           setDetails((previous) => previous);
         }
@@ -97,9 +97,9 @@ export default function FacultyTrackingPanel() {
     return () => clearInterval(timer);
   }, []);
 
-  /* =======================================================
-     LOAD SELECTED SESSION
-  ======================================================= */
+
+
+
 
   useEffect(() => {
     if (!selected) {
@@ -130,9 +130,9 @@ export default function FacultyTrackingPanel() {
     return () => clearInterval(timer);
   }, [selected]);
 
-  /* =======================================================
-     MANUAL END
-  ======================================================= */
+
+
+
 
   const endSession = async () => {
     if (!selected) {
@@ -168,10 +168,10 @@ export default function FacultyTrackingPanel() {
 
       await load();
 
-      /*
-       * Refresh final session
-       * details immediately.
-       */
+
+
+
+
       const detailResponse = await fetch(
         `${API_BASE}/api/quiz/faculty/session/${selected}`,
         {
@@ -191,18 +191,18 @@ export default function FacultyTrackingPanel() {
     }
   };
 
-  /* =======================================================
-     SELECTED SESSION
-  ======================================================= */
+
+
+
 
   const selectedSession =
     data.sessions?.find((session) => session.session_code === selected) ||
     details?.session ||
     null;
 
-  /* =======================================================
-     COUNTDOWN
-  ======================================================= */
+
+
+
 
   const [remaining, setRemaining] = useState(0);
 
@@ -268,9 +268,9 @@ export default function FacultyTrackingPanel() {
       (csvPromptSession || selectedSession)?.session_code,
     );
 
-  /* =======================================================
-     UI
-  ======================================================= */
+
+
+
 
   return (
     <section>

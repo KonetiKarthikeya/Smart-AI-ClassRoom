@@ -7,8 +7,8 @@ from google.genai import types
 from app.config import GOOGLE_API_KEY, AI_MODEL
 
 
-# Keep retries bounded: retry the configured Gemini model once after a short
-# cooldown, then try the secondary Gemini model once.
+
+
 REQUEST_TIMEOUT_MS = 35_000
 RETRY_WAIT_SECONDS = 5
 FALLBACK_MODEL = "gemini-2.5-flash"
@@ -93,9 +93,9 @@ def generate_json(prompt, schema, count=20, media_parts=None):
         max_output_tokens=max(2048, count * 220),
     )
 
-    # thinking_level is supported by current google-genai releases. Keep the
-    # service compatible with older installed environments until dependencies
-    # are refreshed from requirements.txt.
+
+
+
     if "thinking_level" in types.ThinkingConfig.model_fields:
         config.thinking_config = types.ThinkingConfig(
             thinking_level="low"
@@ -116,7 +116,7 @@ def generate_json(prompt, schema, count=20, media_parts=None):
             "Gemini returned an empty response."
         )
 
-    # Remove Markdown JSON fences if Gemini happens to return them.
+
     if text.startswith("```json"):
         text = text[7:]
 

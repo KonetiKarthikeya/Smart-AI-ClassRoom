@@ -18,12 +18,12 @@ export default function StudentJoinPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    /*
-     * QR can be scanned by a student
-     * who is not logged in.
-     *
-     * Preserve the session code.
-     */
+
+
+
+
+
+
     if (!getAuth("student")?.token) {
       nav(`/login?session=${encodeURIComponent(code)}`, {
         replace: true,

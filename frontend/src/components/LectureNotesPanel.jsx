@@ -1,59 +1,59 @@
-// import { useEffect, useState } from "react";
-// import { API_BASE } from "../config";
-// import { authHeaders } from "../authHelpers";
-// export default function LectureNotesPanel() {
-//   const [notes, setNotes] = useState([]);
-//   useEffect(() => {
-//     fetch(`${API_BASE}/api/notes/student`, { headers: authHeaders() })
-//       .then((r) => r.json())
-//       .then((d) => d.success && setNotes(d.notes || []));
-//   }, []);
-//   return (
-//     <section>
-//       <div className="section-head">
-//         <div>
-//           <h2>Lecture Notes</h2>
-//           <p>AI-generated notes shared from faculty lectures.</p>
-//         </div>
-//       </div>
-//       <div className="card">
-//         {notes.map((n) => (
-//           <div className="list-row" key={n.id}>
-//             <div>
-//               <b>{n.title}</b>
-//               <small>
-//                 {n.topic || "Lecture"} · {n.faculty_name} · {n.chunk_count || 0}{" "}
-//                 KB chunks
-//               </small>
-//             </div>
-//          <button
-//   className="btn secondary"
-//   onClick={() => {
-//     if (!n.pdf_base64) {
-//       alert("PDF data not found. Generate the notes again.");
-//       return;
-//     }
 
-//     const binary = atob(n.pdf_base64);
-//     const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
-//     const blob = new Blob([bytes], { type: "application/pdf" });
-//     const url = URL.createObjectURL(blob);
 
-//     window.open(url, "_blank");
-//     setTimeout(() => URL.revokeObjectURL(url), 60000);
-//   }}
-// >
-//   View PDF
-// </button>
-//           </div>
-//         ))}
-//         {!notes.length && (
-//           <p className="muted">No lecture notes available yet.</p>
-//         )}
-//       </div>
-//     </section>
-//   );
-// }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

@@ -74,9 +74,9 @@ export default function Login({ defaultRole = null }) {
 
     setError("");
 
-    /* =================================================
-         STUDENT MIS VALIDATION
-      ================================================= */
+
+
+
 
     if (role === "student" && !/^\d{9}$/.test(form.identifier)) {
       return setError("Student MIS must be exactly 9 numeric digits.");
@@ -138,19 +138,19 @@ export default function Login({ defaultRole = null }) {
         faculty_code: data.faculty_code,
       });
 
-      /*
-       * QR login flow:
-       *
-       * Phone scans QR
-       *      ↓
-       * /student/join?session=ABC
-       *      ↓
-       * /login?session=ABC
-       *      ↓
-       * login
-       *      ↓
-       * /student/join?session=ABC
-       */
+
+
+
+
+
+
+
+
+
+
+
+
+
       if (session && authenticatedRole === "student") {
         nav(`/student/join?session=${encodeURIComponent(session)}`, {
           replace: true,

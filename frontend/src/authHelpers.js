@@ -36,7 +36,7 @@ export function getAuth(role = null) {
     if (current?.role === targetRole) return current;
   }
 
-  // Migrate an existing login from the earlier single-key localStorage setup.
+
   const legacy = parseAuth(localStorage.getItem(LEGACY_KEY));
   if (legacy?.role) {
     sessionStorage.setItem(keyForRole(legacy.role), JSON.stringify(legacy));

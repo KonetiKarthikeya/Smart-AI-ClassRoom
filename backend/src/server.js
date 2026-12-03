@@ -30,7 +30,7 @@ app.use("/api/quiz", quiz);
 app.use("/api/notes", notes);
 app.use("/api/doubt", doubt);
 app.use("/api/dashboard", dashboard);
-// Legacy paths used by earlier frontend versions.
+
 app.use("/api/faculty", quiz);
 app.use("/api/student", quiz);
 app.use("/api/faculty/notes", notes);

@@ -208,8 +208,8 @@ def _generate(
 
     all_questions = []
 
-    # Keep the prompt compact while sampling from across the whole source.
-    # Sending every chunk repeatedly adds latency without helping coverage.
+
+
     context_limit = 16
     if len(context_chunks) > context_limit:
         indexes = [
@@ -220,8 +220,8 @@ def _generate(
 
     context = "\n\n".join(c["content"] for c in context_chunks)
 
-    # Run quiz batches concurrently so larger quizzes do not wait through
-    # multiple serial provider round trips.
+
+
     with ThreadPoolExecutor(max_workers=min(4, len(batches))) as pool:
         results = pool.map(
             lambda n: _generate_batch(context, n, mcq, fill),
@@ -230,8 +230,8 @@ def _generate(
         for generated in results:
             all_questions.extend(generated)
 
-    # If Gemini generated fewer questions than requested,
-    # create development fallback questions.
+
+
     if len(all_questions) < count:
         missing = count - len(all_questions)
 
@@ -261,7 +261,7 @@ def from_pdf(
     PDF(s) → extract text → split into compact chunks → generate quiz
     """
 
-    # `source` is extracted text from one or more uploaded PDFs.
+
     text = source if isinstance(source, str) else "\n".join(
         page.extract_text() or "" for page in PdfReader(source).pages
     )
@@ -271,8 +271,8 @@ def from_pdf(
             "The uploaded PDF contains no extractable text."
         )
 
-    # A one-off quiz only needs text chunks. Building and embedding a
-    # persistent knowledge base here needlessly delays the first generation.
+
+
     chunks = [
         {"content": content}
         for content in chunk_text(text)

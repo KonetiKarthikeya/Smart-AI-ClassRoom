@@ -63,9 +63,9 @@ export default function SessionDetails() {
     }
   };
 
-  /* =====================================================
-     LOAD SESSION
-  ===================================================== */
+
+
+
 
   const load =
     async () => {
@@ -100,9 +100,9 @@ export default function SessionDetails() {
       }
     };
 
-  /* =====================================================
-     POLLING
-  ===================================================== */
+
+
+
 
   useEffect(() => {
     load();
@@ -119,9 +119,9 @@ export default function SessionDetails() {
       );
   }, [sessionCode]);
 
-  /* =====================================================
-     COUNTDOWN
-  ===================================================== */
+
+
+
 
   useEffect(() => {
     if (
@@ -168,9 +168,9 @@ export default function SessionDetails() {
     data?.session?.is_active,
   ]);
 
-  /* =====================================================
-     MANUAL END
-  ===================================================== */
+
+
+
 
   const endSession =
     async () => {
