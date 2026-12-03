@@ -123,6 +123,6 @@ module.exports = {
   requireRole,
   role,
 
-  // Backward compatibility:
+ 
   sign: generateToken,
 };
