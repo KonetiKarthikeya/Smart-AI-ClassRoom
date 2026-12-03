@@ -1,15 +1,5 @@
 const jwt = require("jsonwebtoken");
 
-/*
- * =========================================================
- * JWT CONFIGURATION
- * =========================================================
- *
- * Prefer JWT_SECRET.
- *
- * SECRET_KEY is also accepted so older .env files continue
- * working.
- */
 const SECRET_KEY =
   process.env.JWT_SECRET ||
   process.env.SECRET_KEY ||
@@ -17,11 +7,7 @@ const SECRET_KEY =
 
 const TOKEN_EXPIRY = "24h";
 
-/*
- * =========================================================
- * CREATE JWT
- * =========================================================
- */
+
 function generateToken(userId, identifier, role) {
   if (!userId || !identifier || !role) {
     throw new Error(
@@ -41,11 +27,7 @@ function generateToken(userId, identifier, role) {
   });
 }
 
-/*
- * =========================================================
- * VERIFY JWT
- * =========================================================
- */
+
 function decodeToken(token) {
   if (!token) {
     return null;
@@ -62,46 +44,24 @@ function decodeToken(token) {
   }
 }
 
-/*
- * =========================================================
- * AUTHENTICATION MIDDLEWARE
- * =========================================================
- *
- * Reads:
- *
- * Authorization: Bearer <token>
- *
- * and adds:
- *
- * req.currentUserId
- * req.currentUserRole
- * req.currentUserIdentifier
- */
+
 function authRequired(req, res, next) {
   try {
     let token = null;
 
     const authHeader = req.headers.authorization || "";
 
-    /*
-     * Expected:
-     *
-     * Authorization: Bearer eyJ...
-     */
+   
     if (authHeader.startsWith("Bearer ")) {
       token = authHeader.substring(7).trim();
     }
 
-    /*
-     * Optional backward-compatible query token.
-     */
+    
     if (!token && req.query.token) {
       token = String(req.query.token).trim();
     }
 
-    /*
-     * No token.
-     */
+    
     if (!token) {
       return res.status(401).json({
         success: false,
@@ -109,9 +69,7 @@ function authRequired(req, res, next) {
       });
     }
 
-    /*
-     * Verify token.
-     */
+
     const payload = decodeToken(token);
 
     if (!payload) {
@@ -121,18 +79,12 @@ function authRequired(req, res, next) {
       });
     }
 
-    /*
-     * Make user information available
-     * to all protected routes.
-     */
+    
     req.currentUserId = payload.user_id;
     req.currentUserRole = payload.role;
     req.currentUserIdentifier = payload.identifier;
 
-    /*
-     * Backward compatibility with older
-     * doubt-solver code.
-     */
+   
     req.currentStudentId = payload.user_id;
 
     next();
@@ -146,21 +98,7 @@ function authRequired(req, res, next) {
   }
 }
 
-/*
- * =========================================================
- * ROLE MIDDLEWARE
- * =========================================================
- *
- * Example:
- *
- * authRequired,
- * role("faculty")
- *
- * or:
- *
- * authRequired,
- * requireRole("student")
- */
+
 function requireRole(requiredRole) {
   return (req, res, next) => {
     if (req.currentUserRole !== requiredRole) {
@@ -174,29 +112,10 @@ function requireRole(requiredRole) {
   };
 }
 
-/*
- * Newer routes use:
- *
- * role("faculty")
- *
- * Older routes use:
- *
- * requireRole("faculty")
- */
+
 const role = requireRole;
 
-/*
- * =========================================================
- * EXPORTS
- * =========================================================
- *
- * IMPORTANT:
- *
- * generateToken is the official token function.
- *
- * sign is also exported as an alias for backward
- * compatibility with any older file.
- */
+
 module.exports = {
   generateToken,
   decodeToken,
